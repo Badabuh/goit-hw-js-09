@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const parsedData = JSON.parse(savedData);
         form.elements.email.value = parsedData.email;
         form.elements.message.value = parsedData.message;
+        formData.email = parsedData.email;
+        formData.message = parsedData.message;
     }
 });
 
