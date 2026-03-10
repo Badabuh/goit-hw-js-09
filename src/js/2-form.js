@@ -1,0 +1,34 @@
+const formData  = {
+    email: '',
+    message: '',
+};
+
+const form = document.querySelector('.feedback-form');
+
+document.addEventListener('DOMContentLoaded', () => {
+    const savedData = localStorage.getItem('feedback-form-state');
+    if (savedData) {
+        const parsedData = JSON.parse(savedData);
+        form.elements.email.value = parsedData.email;
+        form.elements.message.value = parsedData.message;
+    }
+});
+
+form.addEventListener('input', () => {
+    formData.email = form.elements.email.value;
+    formData.message = form.elements.message.value;
+    localStorage.setItem('feedback-form-state', JSON.stringify(formData));
+});
+
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (formData.email === '' || formData.message === '') {
+        alert('Fill please all fields');
+        return;
+    }
+    console.log(formData);
+    form.reset();
+    localStorage.removeItem('feedback-form-state');
+    formData.email = '';
+    formData.message = '';
+});
